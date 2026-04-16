@@ -1,0 +1,32 @@
+{
+  "name": "cy-pos-central-functionality",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Use Cypress commands instead: npm run cy:open or npm run cy:run\"",
+    "excel:to:json:item-class": "node scripts/xlsx-to-json.js",
+    "xlsx:one": "node scripts/xlsx-to-json.js",
+    "xlsx:tabs": "node scripts/xlsx-tabs-to-json-files.js",
+    "xlsx:all": "node scripts/xlsx-to-json-all.js",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:smoke": "cypress run --spec \"cypress/e2e/0-smoke/**/*\"",
+    "cy:modules": "cypress run --spec \"cypress/e2e/1-modules/**/*\"",
+    "cy:regression": "cypress run --spec \"cypress/e2e/2-regression/**/*\"",
+    "test:ci:smoke": "npm run cy:smoke",
+    "test:ci:modules": "npm run cy:modules",
+    "test:ci:regression": "npm run cy:regression",
+    "report:merge": "mochawesome-merge reports/mocha/*.json > reports/mochawesome.json",
+    "report:html": "marge reports/mochawesome.json -f report -o reports/html",
+    "test:ci": "npm run test:ci:smoke"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^15.13.1",
+    "dotenv": "^17.4.2",
+    "xlsx": "^0.18.5"
+  }
+}
